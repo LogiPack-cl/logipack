@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logipack | Embalaje y despacho para emprendedores</title>
+<meta name="description" content="Logipack es una comercializadora de embalaje para emprendedores. Compramos en volumen a fabricantes y te vendemos en packs pequeños. Pide tu cotización.">
+<meta property="og:title" content="Logipack | Embalaje y despacho para emprendedores">
+<meta property="og:description" content="Cajas, bolsas courier, cintas, protección y más, en packs pequeños y a precio de mayorista.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,6 88,28 50,50 12,28' fill='%23F26B21'/%3E%3Cpolygon points='12,28 50,50 50,94 12,72' fill='%2314213D'/%3E%3Cpolygon points='50,50 88,28 88,72 50,94' fill='%232B2D42'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Logipack · estilos ===== */
+:root{
+  --navy:#14213D; --carbon:#2B2D42; --orange:#F26B21; --gray:#E5E5E5; --white:#FFFFFF;
+  --paper:#F4F5F7; --navy-2:#1B2C50; --muted:#5B6275;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --wrap:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--body);font-size:1.0625rem;line-height:1.6;color:var(--carbon);background:var(--white)}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:var(--display);color:var(--navy);margin:0;font-weight:700;letter-spacing:-.005em}
+h2{font-size:clamp(2rem,4.2vw,3rem);line-height:1.02}
+h3{font-size:1.5rem;line-height:1.1}
+p{margin:0 0 1rem;max-width:64ch}
+a{color:inherit}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--orange);color:var(--navy);padding:10px 16px;font-weight:700;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* logo */
+.cube{width:40px;height:40px;flex:none}
+.c-top{fill:var(--orange)} .c-left{fill:var(--navy)} .c-right{fill:var(--carbon)}
+.c-line{fill:none;stroke:#fff;stroke-width:2.4;stroke-linejoin:round}
+.c-arrow{stroke:#fff;stroke-width:5;stroke-linecap:round;fill:none} .c-head{fill:#fff}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:2rem;line-height:1;color:var(--navy);letter-spacing:-.01em}
+.brand b{color:var(--orange);font-weight:700}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid var(--gray)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:68px}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{text-decoration:none;font-weight:600;color:var(--navy);padding:8px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-bottom-color:var(--orange)}
+.nav .btn{border-bottom:0;padding:11px 20px}
+.menu-btn{display:none;background:none;border:2px solid var(--navy);color:var(--navy);font:inherit;font-weight:700;padding:8px 14px;border-radius:4px;cursor:pointer}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;background:var(--orange);color:var(--navy);font:700 1.0625rem var(--body);border:2px solid var(--orange);border-radius:4px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ff7d38;border-color:#ff7d38}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 16px)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-block:76px 92px}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.4rem);line-height:.98;color:#fff;max-width:14ch}
+.hero p.lead{font-size:1.25rem;color:#dbe0ec;margin-top:22px;max-width:46ch}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.tape{height:16px;background:var(--orange);transform-origin:left;position:relative}
+.tape::after{content:"";position:absolute;inset:7px 0 auto 0;border-top:2px dashed rgba(20,33,61,.35)}
+@media (prefers-reduced-motion:no-preference){.tape{animation:stick .9s cubic-bezier(.2,.7,.2,1) both}}
+@keyframes stick{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* hero: selector de necesidad */
+.label-card{background:var(--white);color:var(--carbon);border-radius:4px;border-top:12px solid var(--orange);padding:24px 24px 26px;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.label-card h2{font-size:1.9rem;margin-bottom:4px}
+.label-card .sub{font-size:.98rem;color:var(--muted);margin-bottom:16px}
+.needs{display:grid;gap:8px;margin:0 0 18px;padding:0;border:0}
+.needs legend{position:absolute;left:-999px}
+.need{display:block;position:relative}
+.need input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;border:0;margin:0}
+.need span{display:block;padding:12px 14px;border:2px solid var(--gray);border-radius:4px;font-weight:600;color:var(--navy);cursor:pointer}
+.need input:checked + span{border-color:var(--navy);background:var(--navy);color:#fff}
+.need input:focus-visible + span{outline:3px solid var(--orange);outline-offset:2px}
+.result{border-top:2px dashed var(--gray);padding-top:16px;min-height:84px}
+.result p{font-size:.98rem;margin-bottom:10px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{background:var(--gray);color:var(--navy);border:0;border-radius:4px;padding:8px 12px;font:600 .95rem var(--body);cursor:pointer}
+.chip:hover{background:#d3d3d3}
+.label-card .btn{width:100%}
+.label-card .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+
+/* secciones */
+section{padding-block:88px}
+.alt{background:var(--paper)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:40px}
+.head p{margin:0;color:var(--muted)}
+
+/* beneficios */
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:3px solid var(--navy)}
+.benefit{padding:26px 26px 8px 0}
+.benefit + .benefit{padding-left:26px;border-left:1px solid var(--gray)}
+.benefit svg{width:44px;height:44px;stroke:var(--navy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.benefit svg .acc{stroke:var(--orange)}
+.benefit p{color:var(--muted);margin:8px 0 0;font-size:1rem}
+
+/* catalogo (1 columna optimizada en 2 sub-columnas de lineas para mejor lectura) */
+.search{display:flex;gap:12px;align-items:center;margin-bottom:34px}
+.search input{flex:1;min-height:52px;padding:0 18px;font:inherit;border:2px solid var(--navy);border-radius:4px;background:#fff;color:var(--carbon)}
+.catalog-header{margin-bottom:24px}
+.catalog-header h3{font-size:2rem;margin-bottom:4px}
+.catalog-header .col-sub{color:var(--muted);margin:0;font-size:1rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;align-items:start}
+.line{border-top:1px solid #cfd2d9;background:transparent}
+.line:last-of-type{border-bottom:1px solid #cfd2d9}
+.line summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 4px;cursor:pointer;list-style:none}
+.line summary::-webkit-details-marker{display:none}
+.line summary::after{content:"+";font:700 1.7rem/1 var(--display);color:var(--orange);width:26px;text-align:center;flex:none}
+.line[open] summary::after{content:"\2212"}
+.line-name{font-family:var(--display);font-weight:700;font-size:1.45rem;color:var(--navy);line-height:1.1}
+.line-count{margin-left:auto;font-size:.92rem;color:var(--muted)}
+.prods{list-style:none;margin:0;padding:0 4px 8px}
+.prod{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:4px 16px;padding:10px 0;border-top:1px dashed #cfd2d9;font-size:.98rem}
+.prod-name{font-weight:600;color:var(--navy)}
+.prod-meta{color:var(--muted)}
+.prod-pack{font-weight:600;color:var(--carbon);white-space:nowrap}
+.line-quote{display:inline-block;margin:6px 4px 18px;font-weight:700;color:var(--navy);text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:4px}
+.empty{display:none;padding:20px 0;color:var(--muted);font-weight:600}
+.note{margin-top:30px;color:var(--muted);font-size:1rem}
+
+/* como comprar */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s;position:relative}
+.steps li{position:relative;padding-top:64px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;font:700 1.6rem/48px var(--display);text-align:center}
+.steps li::after{content:"";position:absolute;top:23px;left:58px;right:-14px;border-top:2px dashed #b9bdc9}
+.steps li:last-child::after{display:none}
+.steps h3{margin-bottom:6px}
+.steps p{margin:0;color:var(--muted);font-size:1rem}
+
+/* nosotros */
+.about{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:start}
+.about .story p{font-size:1.15rem}
+.facts{display:grid;gap:22px}
+.fact{border-left:5px solid var(--orange);padding:2px 0 2px 20px}
+.fact h3{margin-bottom:4px}
+.fact p{margin:0;color:var(--muted)}
+
+/* contacto */
+.contact{background:var(--navy);color:#fff}
+.contact h2{color:#fff}
+.contact .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.contact p{color:#dbe0ec}
+.info{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.info li{display:grid;grid-template-columns:110px 1fr;gap:12px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+.info span:first-child{color:#aab3c8}
+.info a{color:#fff;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px}
+.todo{color:#aab3c8;font-style:italic}
+form{background:#fff;color:var(--carbon);border-radius:4px;border-top:12px solid var(--orange);padding:26px;display:grid;gap:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-weight:600;color:var(--navy);font-size:.98rem}
+input,select,textarea{font:inherit;color:var(--carbon);padding:12px 14px;min-height:48px;border:2px solid var(--gray);border-radius:4px;background:#fff;width:100%}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--navy);outline:none}
+.contact .form-note{font-size:.92rem;color:var(--muted);margin:0}
+
+/* footer */
+footer{background:var(--carbon);color:#cfd3e0;padding-block:36px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px}
+footer .brand{color:#fff;font-size:1.7rem}
+footer .brand .cube{width:34px;height:34px}
+footer a{color:#fff;text-decoration-color:var(--orange);text-underline-offset:3px}
+footer small{display:block;font-size:.92rem}
+
+/* responsive */
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:44px;padding-block:56px 68px}
+  .benefits{grid-template-columns:1fr 1fr}
+  .benefit:nth-child(3){padding-left:0;border-left:0}
+  .cols,.about,.contact .grid{grid-template-columns:1fr;gap:0}
+  .col + .col .line:first-of-type{border-top:0}
+  .about,.contact .grid{gap:40px}
+  .steps{grid-template-columns:1fr 1fr;row-gap:36px}
+  .steps li:nth-child(2)::after{display:none}
+}
+@media (max-width:820px){
+  .menu-btn{display:inline-block}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--gray);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px}
+  .nav.open{display:flex}
+  .nav a{padding:14px 0;border-bottom:1px solid var(--gray)}
+  .nav .btn{margin-top:14px;border:2px solid var(--orange)}
+  section{padding-block:64px}
+}
+@media (max-width:560px){
+  .benefits{grid-template-columns:1fr}
+  .benefit,.benefit + .benefit{padding:22px 0 6px;border-left:0}
+  .benefit + .benefit{border-top:1px solid var(--gray)}
+  .steps{grid-template-columns:1fr}
+  .steps li::after{display:none}
+  .row{grid-template-columns:1fr}
+  .prod{grid-template-columns:1fr auto}
+  .prod-meta{grid-column:1 / -1;grid-row:2}
+  .info li{grid-template-columns:1fr}
+  .search{flex-direction:column;align-items:stretch}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#catalogo">Ir al catálogo</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#inicio" aria-label="Logipack, inicio"><svg class="cube" viewBox="0 0 100 100" aria-hidden="true">
+  <polygon class="c-top" points="50,6 88,28 50,50 12,28"/>
+  <polygon class="c-left" points="12,28 50,50 50,94 12,72"/>
+  <polygon class="c-right" points="50,50 88,28 88,72 50,94"/>
+  <path class="c-line" d="M50 6 L88 28 L88 72 L50 94 L12 72 L12 28 Z M12 28 L50 50 L88 28 M50 50 L50 94"/>
+  <path class="c-arrow" d="M31 32 L57 19"/>
+  <polygon class="c-head" points="66,15 52,14 56,26"/>
+</svg><span>logi<b>pack</b></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#como-comprar">Cómo comprar</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+      <a class="btn" href="#contacto">Pedir cotización</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Embalaje para emprendedores que quieren despachar y presentar mejor</h1>
+        <p class="lead">Compramos en volumen a grandes fabricantes y te vendemos solo lo que necesitas, en packs pequeños y a buen precio.</p>
+        <div class="actions">
+          <a class="btn" href="#catalogo">Ver catálogo</a>
+          <a class="btn ghost" href="mailto:logipack.contacto@gmail.com?subject=Cotización Logipack">Cotizar por correo</a>
+        </div>
+      </div>
+
+      <div class="label-card" aria-labelledby="need-title">
+        <h2 id="need-title">¿Qué necesitas embalar?</h2>
+        <p class="sub">Elige una opción y te mostramos por dónde partir.</p>
+        <fieldset class="needs">
+          <legend>Tipo de necesidad</legend>
+          <label class="need"><input type="radio" name="need" value="courier"><span>Envíos por courier o encomienda</span></label>
+          <label class="need"><input type="radio" name="need" value="fragil"><span>Productos frágiles o delicados</span></label>
+          <label class="need"><input type="radio" name="need" value="bultos"><span>Cargas pesadas o aseguramiento de bultos</span></label>
+          <label class="need"><input type="radio" name="need" value="etiquetado"><span>Etiquetado, cierre y control de despacho</span></label>
+        </fieldset>
+        <div class="result" id="result" aria-live="polite">
+          <p>Aquí aparecerán las líneas del catálogo recomendadas.</p>
+        </div>
+        <a class="btn" id="quote-btn" href="mailto:logipack.contacto@gmail.com?subject=Cotización Logipack" aria-disabled="true">Cotizar esta selección</a>
+      </div>
+    </div>
+  </div>
+  <div class="tape" aria-hidden="true"></div>
+
+  <!-- BENEFICIOS -->
+  <section id="beneficios" aria-labelledby="t-beneficios">
+    <div class="wrap">
+      <div class="head"><h2 id="t-beneficios">Por qué comprar en Logipack</h2></div>
+      <div class="benefits">
+        <div class="benefit">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16l16-8 16 8v16l-16 8-16-8z"/><path class="acc" d="M8 16l16 8 16-8M24 24v16"/></svg>
+          <h3>Compra en pequeñas cantidades</h3>
+          <p>Packs desde pocas unidades, sin tener que comprar un pallet ni sobrestockearte.</p>
+        </div>
+        <div class="benefit">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24l18-16h16v16L22 40z"/><circle class="acc" cx="32" cy="16" r="3"/></svg>
+          <h3>Precios de mayorista</h3>
+          <p>Trabajamos con compras en gran volumen a los fabricantes para ofrecerte mejores precios.</p>
+        </div>
+        <div class="benefit">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="2"/><path class="acc" d="M6 18h36M16 10v28"/></svg>
+          <h3>Todo para tu despacho</h3>
+          <p>Cajas, bolsas, protección, cintas y etiquetas en un solo pedido consolidado.</p>
+        </div>
+        <div class="benefit">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12h32v20H20l-8 8v-8H8z"/><path class="acc" d="M16 20h16M16 26h10"/></svg>
+          <h3>Atención cercana</h3>
+          <p>Te ayudamos a elegir el formato correcto para proteger tu producto.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOGO -->
+  <section class="alt" id="catalogo" aria-labelledby="t-catalogo">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="t-catalogo">Catálogo</h2>
+        <p>Todo lo que tu emprendimiento necesita para proteger, embalar y despachar sus productos.</p>
+      </div>
+      <div class="search">
+        <input id="q" type="search" placeholder="Busca un producto, por ejemplo caja, burbuja o cinta" aria-label="Buscar en el catálogo" autocomplete="off">
+      </div>
+      
+      <div class="catalog-header">
+        <h3>Embalaje y despacho</h3>
+        <p class="col-sub">6 líneas especializadas · 39 productos disponibles en formato emprendedor.</p>
+      </div>
+
+      <div class="cols">
+        <div class="col">
+          <details class="line" id="c1-cajas-y-carton" data-line="Cajas y cartón"><summary><span class="line-name">Cajas y cartón</span><span class="line-count">10 productos</span></summary><ul class="prods"><li class="prod"><span class="prod-name">Caja de cartón corrugado pequeña</span><span class="prod-meta">20 x 15 x 10 cm</span><span class="prod-pack">Pack 10 un.</span></li><li class="prod"><span class="prod-name">Caja de cartón corrugado mediana</span><span class="prod-meta">30 x 20 x 15 cm</span><span class="prod-pack">Pack 10 un.</span></li><li class="prod"><span class="prod-name">Caja de cartón corrugado grande</span><span class="prod-meta">40 x 30 x 20 cm</span><span class="prod-pack">Pack 5 un.</span></li><li class="prod"><span class="prod-name">Caja de cartón corrugado extra grande</span><span class="prod-meta">50 x 40 x 30 cm</span><span class="prod-pack">Pack 5 un.</span></li><li class="prod"><span class="prod-name">Caja de cartón doble pared reforzada</span><span class="prod-meta">60 x 40 x 40 cm</span><span class="prod-pack">Pack 2 un.</span></li><li class="prod"><span class="prod-name">Caja autoarmable e-commerce chica</span><span class="prod-meta">25 x 18 x 8 cm</span><span class="prod-pack">Pack 10 un.</span></li><li class="prod"><span class="prod-name">Caja autoarmable e-commerce mediana</span><span class="prod-meta">35 x 25 x 10 cm</span><span class="prod-pack">Pack 10 un.</span></li><li class="prod"><span class="prod-name">Caja autoarmable e-commerce grande</span><span class="prod-meta">45 x 35 x 12 cm</span><span class="prod-pack">Pack 5 un.</span></li><li class="prod"><span class="prod-name">Esquineros de cartón</span><span class="prod-meta">5 x 5 x 50 cm</span><span class="prod-pack">Pack 10 un.</span></li><li class="prod"><span class="prod-name">Separadores alveolares de cartón</span><span class="prod-meta">Para caja 30x20x15 · 6 cavidades</span><span class="prod-pack">Pack 5 un.</span></li></ul><a class="line-quote" href="mailto:logipack.contacto@gmail.com?subject=Cotización Logipack: Cajas y cartón">Cotizar esta línea</a></details>
+          <details class="line" id="c1-bolsas-y-sobres-de-envio" data-line="Bolsas y sobres de envío"><summary><span class="line-name">Bolsas y sobres de envío</span><span class="line-count">8 productos</span></summary><ul class="prods"><li class="prod"><span class="prod-name">Bolsa courier plástica opaca chica</span><span class="prod-meta">25 x 35 cm</span><span class="prod-pack">Pack 25 un.</span></li><li class="prod"><span class="prod-name">Bolsa courier plástica opaca mediana</span><span class="prod-meta">35 x 45 cm</span><span class="prod-pack">Pack 25 un.</span></li><li class="prod"><span class="prod-name">Bolsa courier plástica opaca grande</span><span class="prod-meta">45 x 55 cm</span><span class="prod-pack">Pack 10 un.</span></li><li class="prod"><span class="prod-name">Bolsa courier con aditivo biodegradable</span><span class="prod-meta">30 x 40 cm</span><span class="prod-pack">Pack 10 un.</span></li><li class="prod"><span class="prod-name">Sobre acolchado con burbuja chico</span><span class="prod-meta">18 x 26 cm</span><span class="prod-pack">Pack 10 un.</span></li><li class="prod"><span class="prod-name">Sobre acolchado con burbuja mediano</span><span class="prod-meta">25 x 35 cm</span><span class="prod-pack">Pack 10 un.</span></li><li class="prod"><span class="prod-name">Bolsa de polietileno transparente con adhesivo</span><span class="prod-meta">20 x 30 cm</span><span class="prod-pack">Pack 100 un.</span></li><li class="prod"><span class="prod-name">Bolsa con cierre zip transparente</span><span class="prod-meta">10 x 15 cm</span><span class="prod-pack">Pack 100 un.</span></li></ul><a class="line-quote" href="mailto:logipack.contacto@gmail.com?subject=Cotización Logipack: Bolsas y sobres de envío">Cotizar esta línea</a></details>
+          <details class="line" id="c1-proteccion-y-relleno" data-line="Protección y relleno"><summary><span class="line-name">Protección y relleno</span><span class="line-count">8 productos</span></summary><ul class="prods"><li class="prod"><span class="prod-name">Rollo de burbuja de aire 10 mm, ancho 1 m</span><span class="prod-meta">1,0 m x 100 m</span><span class="prod-pack">Corte de 10 m</span></li><li class="prod"><span class="prod-name">Rollo de burbuja de aire 10 mm, ancho 50 cm</span><span class="prod-meta">0,5 m x 100 m</span><span class="prod-pack">Corte de 10 m</span></li><li class="prod"><span class="prod-name">Espuma de polietileno (foam) 2 mm</span><span class="prod-meta">1,0 m x 100 m</span><span class="prod-pack">Corte de 10 m</span></li><li class="prod"><span class="prod-name">Film stretch manual 50 cm</span><span class="prod-meta">50 cm x 300 m</span><span class="prod-pack">Rollo</span></li><li class="prod"><span class="prod-name">Mini film stretch con manilla</span><span class="prod-meta">10 cm x 150 m</span><span class="prod-pack">Rollo</span></li><li class="prod"><span class="prod-name">Papel kraft en bobina 60 cm</span><span class="prod-meta">60 cm x 100 m</span><span class="prod-pack">Corte de 10 m</span></li><li class="prod"><span class="prod-name">Papel kraft en pliegos</span><span class="prod-meta">50 x 70 cm</span><span class="prod-pack">Pack 25 hojas</span></li><li class="prod"><span class="prod-name">Relleno de papel kraft arrugado</span><span class="prod-meta">Bolsa 10 kg</span><span class="prod-pack">Bolsa 1 kg</span></li></ul><a class="line-quote" href="mailto:logipack.contacto@gmail.com?subject=Cotización Logipack: Protección y relleno">Cotizar esta línea</a></details>
+        </div>
+
+        <div class="col">
+          <details class="line" id="c1-cintas-y-sellado" data-line="Cintas y sellado"><summary><span class="line-name">Cintas y sellado</span><span class="line-count">6 productos</span></summary><ul class="prods"><li class="prod"><span class="prod-name">Cinta de embalaje transparente</span><span class="prod-meta">48 mm x 100 m</span><span class="prod-pack">Pack 6 un.</span></li><li class="prod"><span class="prod-name">Cinta de embalaje café</span><span class="prod-meta">48 mm x 100 m</span><span class="prod-pack">Pack 6 un.</span></li><li class="prod"><span class="prod-name">Cinta de embalaje impresa &#x27;FRÁGIL&#x27;</span><span class="prod-meta">48 mm x 50 m</span><span class="prod-pack">Pack 6 un.</span></li><li class="prod"><span class="prod-name">Cinta kraft engomada (activable con agua)</span><span class="prod-meta">48 mm x 50 m</span><span class="prod-pack">Pack 4 un.</span></li><li class="prod"><span class="prod-name">Cinta de enmascarar</span><span class="prod-meta">18 mm x 40 m</span><span class="prod-pack">Pack 6 un.</span></li><li class="prod"><span class="prod-name">Dispensador de cinta manual</span><span class="prod-meta">Para cinta 48 mm</span><span class="prod-pack">Unidad</span></li></ul><a class="line-quote" href="mailto:logipack.contacto@gmail.com?subject=Cotización Logipack: Cintas y sellado">Cotizar esta línea</a></details>
+          <details class="line" id="c1-etiquetado-e-identificacion" data-line="Etiquetado e identificación"><summary><span class="line-name">Etiquetado e identificación</span><span class="line-count">5 productos</span></summary><ul class="prods"><li class="prod"><span class="prod-name">Etiqueta térmica adhesiva 100 x 150 mm</span><span class="prod-meta">100 x 150 mm</span><span class="prod-pack">Rollo 500 et.</span></li><li class="prod"><span class="prod-name">Etiqueta adhesiva &#x27;FRÁGIL / ESTE LADO ARRIBA&#x27;</span><span class="prod-meta">75 x 100 mm</span><span class="prod-pack">Rollo 500 et.</span></li><li class="prod"><span class="prod-name">Sobre porta-documentos adhesivo</span><span class="prod-meta">15 x 20 cm</span><span class="prod-pack">Pack 100 un.</span></li><li class="prod"><span class="prod-name">Precinto de seguridad plástico numerado</span><span class="prod-meta">25 cm</span><span class="prod-pack">Pack 100 un.</span></li><li class="prod"><span class="prod-name">Etiqueta adhesiva blanca rectangular</span><span class="prod-meta">50 x 30 mm</span><span class="prod-pack">Rollo 500 et.</span></li></ul><a class="line-quote" href="mailto:logipack.contacto@gmail.com?subject=Cotización Logipack: Etiquetado e identificación">Cotizar esta línea</a></details>
+          <details class="line" id="c1-fleje-y-sujecion" data-line="Fleje y sujeción"><summary><span class="line-name">Fleje y sujeción</span><span class="line-count">2 productos</span></summary><ul class="prods"><li class="prod"><span class="prod-name">Fleje de polipropileno 12 mm</span><span class="prod-meta">12 mm x 1.000 m</span><span class="prod-pack">Corte de 100 m</span></li><li class="prod"><span class="prod-name">Hebillas metálicas para fleje 12 mm</span><span class="prod-meta">12 mm</span><span class="prod-pack">Pack 100 un.</span></li></ul><a class="line-quote" href="mailto:logipack.contacto@gmail.com?subject=Cotización Logipack: Fleje y sujeción">Cotizar esta línea</a></details>
+        </div>
+      </div>
+
+      <p class="empty" id="empty">No encontramos productos con esa búsqueda. Prueba con otra palabra o escríbenos y lo cotizamos.</p>
+      <p class="note">Los precios se entregan por cotización. ¿No encuentras lo que buscas? Escríbenos a <a href="mailto:logipack.contacto@gmail.com">logipack.contacto@gmail.com</a>.</p>
+    </div>
+  </section>
+
+  <!-- COMO COMPRAR -->
+  <section id="como-comprar" aria-labelledby="t-comprar">
+    <div class="wrap">
+      <div class="head"><h2 id="t-comprar">Cómo comprar</h2></div>
+      <ol class="steps">
+        <li><h3>Elige tus productos</h3><p>Revisa nuestro catálogo y anota lo que necesitas.</p></li>
+        <li><h3>Pide tu cotización</h3><p>Escríbenos por correo o con el formulario, con la cantidad aproximada.</p></li>
+        <li><h3>Confirma tu pedido</h3><p>Revisa la cotización y acuerda la forma de pago.</p></li>
+        <li><h3>Recibe o retira</h3><p>Coordinamos la entrega de tu pedido.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section class="alt" id="nosotros" aria-labelledby="t-nosotros">
+    <div class="wrap about">
+      <div class="story">
+        <h2 id="t-nosotros" style="margin-bottom:22px">Quiénes somos</h2>
+        <p>Logipack es una comercializadora de embalaje pensada para emprendedores.</p>
+        <p>Compramos en grandes volúmenes a fabricantes y los entregamos en packs pequeños, para que cada emprendimiento pueda embalar y enviar sin comprar de más.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><h3>Misión</h3><p>Facilitar a los emprendedores el acceso a embalaje de calidad, en las cantidades que necesitan y a precios justos, con una atención cercana y ordenada.</p></div>
+        <div class="fact"><h3>Visión</h3><p>Ser la comercializadora de embalaje de referencia para emprendedores de Chile.</p></div>
+        <div class="fact"><h3>Valores</h3><p>Cercanía, orden, confianza y eficiencia.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact" id="contacto" aria-labelledby="t-contacto">
+    <div class="wrap grid">
+      <div>
+        <h2 id="t-contacto">Pide tu cotización</h2>
+        <p style="margin-top:18px">Cuéntanos qué necesitas y en qué cantidad. Te respondemos por correo.</p>
+        <ul class="info">
+          <li><span>Correo</span><span><a href="mailto:logipack.contacto@gmail.com">logipack.contacto@gmail.com</a></span></li>
+          <!-- COMPLETAR: reemplaza estos tres datos por los reales del equipo -->
+          <li><span>Teléfono</span><span class="todo">Por definir</span></li>
+          <li><span>Dirección</span><span class="todo">Por definir</span></li>
+          <li><span>Horario</span><span class="todo">Por definir</span></li>
+        </ul>
+      </div>
+      <form id="form" novalidate>
+        <div class="row">
+          <label>Nombre<input name="nombre" autocomplete="name" required></label>
+          <label>Correo<input name="correo" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="row">
+          <label>Teléfono (opcional)<input name="telefono" type="tel" autocomplete="tel"></label>
+          <label>Qué necesitas
+            <select name="necesidad">
+              <option>Envíos por courier o encomienda</option>
+              <option>Productos frágiles o delicados</option>
+              <option>Cargas pesadas o aseguramiento de bultos</option>
+              <option>Etiquetado, cierre y control de despacho</option>
+              <option>Otro</option>
+            </select>
+          </label>
+        </div>
+        <label>Productos y cantidad aproximada<textarea name="detalle" placeholder="Por ejemplo: 20 cajas de 30 x 20 x 15 cm y 50 bolsas courier"></textarea></label>
+        <button class="btn" type="submit">Enviar solicitud por correo</button>
+        <p class="form-note" id="form-msg">Al enviar se abrirá tu aplicación de correo con el mensaje listo.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Logipack, inicio"><svg class="cube" viewBox="0 0 100 100" aria-hidden="true">
+  <polygon class="c-top" points="50,6 88,28 50,50 12,28"/>
+  <polygon class="c-left" points="12,28 50,50 50,94 12,72"/>
+  <polygon class="c-right" points="50,50 88,28 88,72 50,94"/>
+  <path class="c-line" d="M50 6 L88 28 L88 72 L50 94 L12 72 L12 28 Z M12 28 L50 50 L88 28 M50 50 L50 94"/>
+  <path class="c-arrow" d="M31 32 L57 19"/>
+  <polygon class="c-head" points="66,15 52,14 56,26"/>
+</svg><span>logi<b>pack</b></span></a>
+    <div>
+      <small><a href="mailto:logipack.contacto@gmail.com">logipack.contacto@gmail.com</a></small>
+      <small>© 2026 Logipack. Todos los derechos reservados.</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ----- menú móvil
+  var btn=document.querySelector('.menu-btn'), nav=document.getElementById('nav');
+  btn.addEventListener('click',function(){
+    var o=nav.classList.toggle('open'); btn.setAttribute('aria-expanded',o);
+  });
+  nav.addEventListener('click',function(e){ if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');} });
+
+  // ----- selector de necesidad
+  var needs={
+    courier:{label:'Envíos por courier o encomienda',lines:['Cajas y cartón','Bolsas y sobres de envío','Cintas y sellado']},
+    fragil:{label:'Productos frágiles o delicados',lines:['Protección y relleno','Cajas y cartón','Etiquetado e identificación']},
+    bultos:{label:'Cargas pesadas o aseguramiento de bultos',lines:['Fleje y sujeción','Protección y relleno','Cajas y cartón']},
+    etiquetado:{label:'Etiquetado, cierre y control de despacho',lines:['Etiquetado e identificación','Cintas y sellado']}
+  };
+  var result=document.getElementById('result'), quote=document.getElementById('quote-btn');
+  function openLine(name){
+    var d=[].slice.call(document.querySelectorAll('details.line')).filter(function(x){return x.dataset.line===name;})[0];
+    if(!d) return;
+    document.getElementById('q').value=''; filter('');
+    d.open=true; d.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  [].forEach.call(document.querySelectorAll('input[name="need"]'),function(r){
+    r.addEventListener('change',function(){
+      var n=needs[r.value];
+      result.innerHTML='<p>Para <strong>'+n.label.toLowerCase()+'</strong> te recomendamos partir por estas líneas:</p><div class="chips"></div>';
+      var chips=result.querySelector('.chips');
+      n.lines.forEach(function(l){
+        var b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=l;
+        b.addEventListener('click',function(){openLine(l);});
+        chips.appendChild(b);
+      });
+      var body='Hola, necesito cotizar productos de estas líneas: '+n.lines.join(', ')+'.\n\nCantidad aproximada: ';
+      quote.href='mailto:logipack.contacto@gmail.com?subject='+encodeURIComponent('Cotización Logipack: '+n.label)+'&body='+encodeURIComponent(body);
+      quote.setAttribute('aria-disabled','false');
+    });
+  });
+  quote.addEventListener('click',function(e){ if(quote.getAttribute('aria-disabled')==='true') e.preventDefault(); });
+
+  // ----- buscador del catálogo
+  function norm(s){ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+  var prods=[].slice.call(document.querySelectorAll('.prod')), lines=[].slice.call(document.querySelectorAll('details.line')), empty=document.getElementById('empty');
+  function filter(v){
+    var q=norm(v.trim()), any=false;
+    prods.forEach(function(p){ p.hidden = q && norm(p.textContent).indexOf(q)===-1; });
+    lines.forEach(function(d){
+      var vis=[].some.call(d.querySelectorAll('.prod'),function(p){return !p.hidden;});
+      if(!q){ d.hidden=false; d.open=false; }
+      else { d.hidden=!vis; d.open=vis; if(vis) any=true; }
+    });
+    empty.style.display=(q && !any)?'block':'none';
+  }
+  document.getElementById('q').addEventListener('input',function(e){filter(e.target.value);});
+
+  // ----- formulario (abre el correo con el mensaje armado)
+  var form=document.getElementById('form'), msg=document.getElementById('form-msg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=new FormData(form), n=(f.get('nombre')||'').trim(), c=(f.get('correo')||'').trim();
+    if(!n || !/^\S+@\S+\.\S+$/.test(c)){ msg.textContent='Completa tu nombre y un correo válido para enviar la solicitud.'; msg.style.color='#b3261e'; return; }
+    msg.style.color=''; msg.textContent='Se abrirá tu aplicación de correo con el mensaje listo.';
+    var body='Nombre: '+n+'\nCorreo: '+c+'\nTeléfono: '+(f.get('telefono')||'-')+'\nNecesidad: '+f.get('necesidad')+'\n\nProductos y cantidad aproximada:\n'+(f.get('detalle')||'-');
+    window.location.href='mailto:logipack.contacto@gmail.com?subject='+encodeURIComponent('Solicitud de cotización de '+n)+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>
