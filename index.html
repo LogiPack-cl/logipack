@@ -8,7 +8,7 @@
 <meta property="og:title" content="Logipack | Embalaje y despacho para emprendedores">
 <meta property="og:description" content="Cajas, bolsas courier, cintas, protección y más, en packs pequeños y a precio de mayorista.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,6 88,28 50,50 12,28' fill='%23F26B21'/%3E%3Cpolygon points='12,28 50,50 50,94 12,72' fill='%2314213D'/%3E%3Cpolygon points='50,50 88,28 88,72 50,94' fill='%232B2D42'/%3E%3C/svg%3E">
+<link rel="icon" href="logo-logipack.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -36,12 +36,9 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 
 /* logo */
-.cube{width:40px;height:40px;flex:none}
-.c-top{fill:var(--orange)} .c-left{fill:var(--navy)} .c-right{fill:var(--carbon)}
-.c-line{fill:none;stroke:#fff;stroke-width:2.4;stroke-linejoin:round}
-.c-arrow{stroke:#fff;stroke-width:5;stroke-linecap:round;fill:none} .c-head{fill:#fff}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:2rem;line-height:1;color:var(--navy);letter-spacing:-.01em}
-.brand b{color:var(--orange);font-weight:700}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand img{height:48px;width:auto;display:block}
+footer .brand img{height:42px;background:#fff;padding:4px 10px;border-radius:4px}
 
 /* header */
 .site-header{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid var(--gray)}
@@ -103,7 +100,7 @@ section{padding-block:88px}
 .benefit svg .acc{stroke:var(--orange)}
 .benefit p{color:var(--muted);margin:8px 0 0;font-size:1rem}
 
-/* catalogo (1 columna optimizada en 2 sub-columnas de lineas para mejor lectura) */
+/* catalogo */
 .search{display:flex;gap:12px;align-items:center;margin-bottom:34px}
 .search input{flex:1;min-height:52px;padding:0 18px;font:inherit;border:2px solid var(--navy);border-radius:4px;background:#fff;color:var(--carbon)}
 .catalog-header{margin-bottom:24px}
@@ -165,8 +162,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--navy);outline:none}
 /* footer */
 footer{background:var(--carbon);color:#cfd3e0;padding-block:36px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px}
-footer .brand{color:#fff;font-size:1.7rem}
-footer .brand .cube{width:34px;height:34px}
 footer a{color:#fff;text-decoration-color:var(--orange);text-underline-offset:3px}
 footer small{display:block;font-size:.92rem}
 
@@ -208,14 +203,7 @@ footer small{display:block;font-size:.92rem}
 
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="#inicio" aria-label="Logipack, inicio"><svg class="cube" viewBox="0 0 100 100" aria-hidden="true">
-  <polygon class="c-top" points="50,6 88,28 50,50 12,28"/>
-  <polygon class="c-left" points="12,28 50,50 50,94 12,72"/>
-  <polygon class="c-right" points="50,50 88,28 88,72 50,94"/>
-  <path class="c-line" d="M50 6 L88 28 L88 72 L50 94 L12 72 L12 28 Z M12 28 L50 50 L88 28 M50 50 L50 94"/>
-  <path class="c-arrow" d="M31 32 L57 19"/>
-  <polygon class="c-head" points="66,15 52,14 56,26"/>
-</svg><span>logi<b>pack</b></span></a>
+    <a class="brand" href="#inicio" aria-label="Logipack, inicio"><img src="logo-logipack.png" alt="Logipack"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#catalogo">Catálogo</a>
@@ -393,14 +381,7 @@ footer small{display:block;font-size:.92rem}
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Logipack, inicio"><svg class="cube" viewBox="0 0 100 100" aria-hidden="true">
-  <polygon class="c-top" points="50,6 88,28 50,50 12,28"/>
-  <polygon class="c-left" points="12,28 50,50 50,94 12,72"/>
-  <polygon class="c-right" points="50,50 88,28 88,72 50,94"/>
-  <path class="c-line" d="M50 6 L88 28 L88 72 L50 94 L12 72 L12 28 Z M12 28 L50 50 L88 28 M50 50 L50 94"/>
-  <path class="c-arrow" d="M31 32 L57 19"/>
-  <polygon class="c-head" points="66,15 52,14 56,26"/>
-</svg><span>logi<b>pack</b></span></a>
+    <a class="brand" href="#inicio" aria-label="Logipack, inicio"><img src="logo-logipack.png" alt="Logipack"></a>
     <div>
       <small><a href="mailto:logipack.contacto@gmail.com">logipack.contacto@gmail.com</a></small>
       <small>© 2026 Logipack. Todos los derechos reservados.</small>
