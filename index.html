@@ -8,7 +8,7 @@
 <meta property="og:title" content="Logipack | Embalaje y despacho para emprendedores">
 <meta property="og:description" content="Cajas, bolsas courier, cintas, protección y más, en packs pequeños y a precio de mayorista.">
 <meta property="og:type" content="website">
-<link rel="icon" href="logo-logipack.png" type="image/png">
+<link rel="icon" href="logipack.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -36,13 +36,14 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 
 /* logo */
-.brand{display:flex;align-items:center;text-decoration:none}
-.brand img{height:48px;width:auto;display:block}
-footer .brand img{height:42px;background:#fff;padding:4px 10px;border-radius:4px}
+.brand{display:flex;align-items:center;text-decoration:none;overflow:hidden;border-radius:4px}
+.brand img{height:64px;width:auto;display:block;transform:scale(1.4);transform-origin:center}
+footer .brand{background:#fff;padding:2px 8px;border-radius:4px}
+footer .brand img{height:54px;transform:scale(1.35)}
 
 /* header */
 .site-header{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid var(--gray)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:68px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:74px}
 .nav{display:flex;align-items:center;gap:28px}
 .nav a{text-decoration:none;font-weight:600;color:var(--navy);padding:8px 0;border-bottom:2px solid transparent}
 .nav a:hover{border-bottom-color:var(--orange)}
@@ -203,7 +204,7 @@ footer small{display:block;font-size:.92rem}
 
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="#inicio" aria-label="Logipack, inicio"><img src="logo-logipack.png" alt="Logipack"></a>
+    <a class="brand" href="#inicio" aria-label="Logipack, inicio"><img src="logipack.png" alt="Logipack"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#catalogo">Catálogo</a>
@@ -381,7 +382,7 @@ footer small{display:block;font-size:.92rem}
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Logipack, inicio"><img src="logo-logipack.png" alt="Logipack"></a>
+    <a class="brand" href="#inicio" aria-label="Logipack, inicio"><img src="logipack.png" alt="Logipack"></a>
     <div>
       <small><a href="mailto:logipack.contacto@gmail.com">logipack.contacto@gmail.com</a></small>
       <small>© 2026 Logipack. Todos los derechos reservados.</small>
